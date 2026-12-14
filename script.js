@@ -123,6 +123,22 @@
     });
   }
 
+  /* Show more articles */
+  var postGrid = document.getElementById('post-grid');
+  var postsToggle = document.getElementById('posts-toggle');
+  if (postGrid && postsToggle) {
+    postsToggle.hidden = false;
+    var total = postGrid.querySelectorAll('.post').length;
+    postsToggle.addEventListener('click', function () {
+      var open = postGrid.classList.toggle('open');
+      postsToggle.setAttribute('aria-expanded', String(open));
+      postsToggle.textContent = open ? 'Show fewer articles' : 'Show all ' + total + ' articles';
+      if (open) {
+        postGrid.querySelectorAll('.post.extra').forEach(function (c) { c.classList.add('in'); });
+      }
+    });
+  }
+
   /* Count-up stats */
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {
