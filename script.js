@@ -161,6 +161,44 @@
     }
   }
 
+  /* Email address, assembled in the browser so it is not in the page source as plain text */
+  var emailBtn = document.getElementById('email-btn');
+  if (emailBtn) {
+    var addr = emailBtn.getAttribute('data-r').split('').reverse().join('');
+    var mail = 'mailto:' + addr + '?subject=' + encodeURIComponent('Hello Himanshu');
+    emailBtn.setAttribute('href', mail);
+    emailBtn.removeAttribute('data-r');
+
+    /* Fallback for visitors without a mail app or who use webmail: copy the address */
+    var help = document.getElementById('email-help');
+    var copyBtn = document.getElementById('email-copy');
+    var copied = document.getElementById('email-copied');
+    if (help && copyBtn) {
+      var timer;
+      var done = function (ok) {
+        copyBtn.textContent = ok ? 'Copied' : 'Press Ctrl+C to copy';
+        if (copied) copied.textContent = ok ? 'Email address copied to the clipboard' : 'Could not copy automatically';
+        clearTimeout(timer);
+        timer = setTimeout(function () { copyBtn.textContent = 'Copy address'; if (copied) copied.textContent = ''; }, 2500);
+      };
+      var legacyCopy = function () {
+        var ta = document.createElement('textarea');
+        ta.value = addr; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done(ok);
+      };
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(addr).then(function () { done(true); }, legacyCopy);
+        } else { legacyCopy(); }
+      });
+      help.hidden = false;
+    }
+  }
+
   /* Count-up stats */
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {

@@ -627,3 +627,12 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .mini-org { margin: .1rem 0 .6rem !important; color: var(--text) !important; font-weight: 500; font-size: .92rem !important; }
 .mini p:last-child { margin: 0; font-size: .92rem; line-height: 1.65; }
 .mini .tag { margin-bottom: .6rem; }
+
+
+
+/* ---- Email fallbacks ---- */
+.email-help { margin-top: 1.1rem; font-size: .92rem !important; }
+.email-help[hidden] { display: none; }
+.linklike { padding: 0; font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; cursor: pointer; }
+.linklike:hover, .email-help a:hover { text-decoration: underline; }
+.email-help a { font-weight: 600; text-decoration: none; }
