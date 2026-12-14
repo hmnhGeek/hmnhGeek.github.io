@@ -60,6 +60,7 @@
     <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -139,9 +140,157 @@
     </div>
   </section>
 
-  <section id="skills" class="section">
+  <section id="projects" class="section">
+    <div class="wrap">
+      <p class="kicker reveal">03 / Projects</p>
+      <h2 class="reveal">Personal work</h2>
+      <p class="section-intro reveal">Things I built on my own time to learn, experiment and solve problems I care about.</p>
+
+      <article class="project featured reveal" data-cat="fullstack">
+        <div class="project-body">
+          <span class="tag">Featured</span>
+          <h3>CineBox</h3>
+          <p class="project-sub">A self-hosted movie library with a cinematic interface</p>
+          <p>A Spring Boot service scans your media folders in place, keeps the catalogue in an AES-256 encrypted database, and streams video to a React web app. It reads codecs and resolution with ffprobe, generates previews with ffmpeg, remembers playback positions, and offers search by title, genre, studio, actor and director. An optional chat assistant handles natural-language search and recommendations.</p>
+          <ul class="chips"><li>Java 21</li><li>Spring Boot</li><li>React</li><li>Vite</li><li>SQLCipher</li><li>ffmpeg</li><li>PowerShell</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/cinebox" target="_blank" rel="noopener noreferrer">Web app<span class="sr"> on GitHub</span></a>
+            <a href="https://github.com/hmnhGeek/cinebox-server" target="_blank" rel="noopener noreferrer">Server<span class="sr"> on GitHub</span></a>
+            <a href="https://github.com/hmnhGeek/cinebox-installer" target="_blank" rel="noopener noreferrer">Installer<span class="sr"> on GitHub</span></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects" id="filters">
+        <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="fullstack" aria-pressed="false">Full-stack</button>
+        <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+        <button type="button" class="filter" data-filter="signal" aria-pressed="false">Signals &amp; security</button>
+        <button type="button" class="filter" data-filter="practice" aria-pressed="false">Practice</button>
+      </div>
+
+      <div class="project-grid" id="project-grid">
+        <article class="project reveal" data-cat="practice">
+          <span class="tag tag-live">Ongoing</span>
+          <h3>Data Structures &amp; Algorithms</h3>
+          <p class="project-sub">Daily problem-solving practice</p>
+          <p>A living archive of the problems I solve to keep my fundamentals sharp. Over 6,000 commits since July 2024, with solutions in Python and Java. I often work a problem up from recursion to memoization to tabulation, including dynamic programming patterns like partition DP.</p>
+          <ul class="chips"><li>Python</li><li>Java</li><li>Dynamic programming</li><li>Recursion</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Data-Structures-Algorithms" target="_blank" rel="noopener noreferrer">Code<span class="sr"> on GitHub</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="fullstack">
+          <h3>Nvizer</h3>
+          <p class="project-sub">Profile-based news aggregator</p>
+          <p>A news web application that personalises what you read around your profile. A React front end talks to a Python API deployed on Vercel.</p>
+          <ul class="chips"><li>React</li><li>Python</li><li>Vercel</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Nvizer" target="_blank" rel="noopener noreferrer">Front end<span class="sr"> code</span></a>
+            <a href="https://github.com/hmnhGeek/Nvizer-APIs" target="_blank" rel="noopener noreferrer">API<span class="sr"> code</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="fullstack">
+          <h3>Soundly Music App</h3>
+          <p class="project-sub">Music streaming platform</p>
+          <p>Secured REST APIs for users, songs, playlists and slides, with MongoDB storage, OpenAPI documentation and MusicBrainz lookups, plus a Material UI front end.</p>
+          <ul class="chips"><li>Spring Boot</li><li>Spring Security</li><li>MongoDB</li><li>React</li><li>MUI</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Spring-Boot-Music-App-APIs" target="_blank" rel="noopener noreferrer">APIs<span class="sr"> code</span></a>
+            <a href="https://github.com/hmnhGeek/Soundly-UI" target="_blank" rel="noopener noreferrer">UI<span class="sr"> code</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="fullstack">
+          <h3>Earthquake Monitor</h3>
+          <p class="project-sub">Real-time data explorer</p>
+          <p>A Next.js app that lists earthquakes and opens a detail page for each one, using React Query for data fetching and caching and Redux for application state.</p>
+          <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>React Query</li><li>Redux</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Earthquake-Monitor-With-React-Query" target="_blank" rel="noopener noreferrer">Code<span class="sr"> on GitHub</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="ai">
+          <h3>Customer Feedback Intelligence</h3>
+          <p class="project-sub">NLP dashboard</p>
+          <p>Turns raw customer feedback into insight with transformer-based sentiment analysis, keyword extraction and unsupervised topic discovery, presented in an interactive dashboard.</p>
+          <ul class="chips"><li>Python</li><li>Transformers</li><li>scikit-learn</li><li>Streamlit</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Machine-Learning-Projects/tree/HEAD/1_customer-feedback-intelligence-system" target="_blank" rel="noopener noreferrer">Code<span class="sr"> on GitHub</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="ai">
+          <h3>YouTube Chatbot</h3>
+          <p class="project-sub">Chat with any video</p>
+          <p>Paste a YouTube link and ask questions about the video. Answers come from the transcript, and the bot says so when the transcript does not cover the question.</p>
+          <ul class="chips"><li>Python</li><li>LLM</li><li>Streamlit</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Machine-Learning-Projects/tree/HEAD/3_youtube_chatbot" target="_blank" rel="noopener noreferrer">Code<span class="sr"> on GitHub</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="ai">
+          <h3>AI Meeting Assistant</h3>
+          <p class="project-sub">Transcribe, summarise, ask</p>
+          <p>Upload a meeting recording to get a transcript and a concise summary, then ask follow-up questions about it with streamed answers.</p>
+          <ul class="chips"><li>Python</li><li>Speech-to-text</li><li>OpenRouter</li><li>Streamlit</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Machine-Learning-Projects/tree/HEAD/4_ai_meeting_notes" target="_blank" rel="noopener noreferrer">Code<span class="sr"> on GitHub</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="ai">
+          <h3>EBook Expert Assistant</h3>
+          <p class="project-sub">RAG over your own books</p>
+          <p>A retrieval-augmented generation app that ingests EPUB books, stores embeddings in a local Chroma vector database, and answers questions with a local Ollama model.</p>
+          <ul class="chips"><li>Python</li><li>RAG</li><li>Chroma</li><li>Ollama</li><li>Gradio</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Machine-Learning-Projects/tree/HEAD/5_books_rag_application" target="_blank" rel="noopener noreferrer">Code<span class="sr"> on GitHub</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="ai">
+          <h3>AI Brochure Generator</h3>
+          <p class="project-sub">Website to brochure</p>
+          <p>Give it a company website and it finds the relevant pages, gathers their content, and uses an LLM to write a polished brochure you can download as PDF.</p>
+          <ul class="chips"><li>Python</li><li>LLM</li><li>Web scraping</li><li>Streamlit</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Machine-Learning-Projects/tree/HEAD/2_brochure_generator" target="_blank" rel="noopener noreferrer">Code<span class="sr"> on GitHub</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="signal">
+          <h3>Image Over FM</h3>
+          <p class="project-sub">Slow-scan television</p>
+          <p>Transmits an image over the audio frequency range using frequency modulation and SSTV, with a spectrogram generator to inspect the signal. Built on the open-source PySSTV library, which is credited to its author.</p>
+          <ul class="chips"><li>Python</li><li>Frequency modulation</li><li>SSTV</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Sending-Image-Over-FM-frequency-range" target="_blank" rel="noopener noreferrer">Code<span class="sr"> on GitHub</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-cat="signal">
+          <h3>Image Steganography</h3>
+          <p class="project-sub">Hiding data in pixels</p>
+          <p>Conceals a message inside an image using least-significant-bit encoding on the colour channels, so the image looks unchanged to the eye.</p>
+          <ul class="chips"><li>Python</li><li>LSB encoding</li><li>Image processing</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/hmnhGeek/Image-Steganography" target="_blank" rel="noopener noreferrer">Code<span class="sr"> on GitHub</span></a>
+          </div>
+        </article>
+      </div>
+
+      <p class="more reveal"><a href="https://github.com/hmnhGeek?tab=repositories" target="_blank" rel="noopener noreferrer">See all repositories on GitHub &rarr;</a></p>
+    </div>
+  </section>
+
+  <section id="skills" class="section alt">
     <div class="wrap narrow">
-      <p class="kicker reveal">03 / Skills</p>
+      <p class="kicker reveal">04 / Skills</p>
       <h2 class="reveal">Tools I work with</h2>
       <div class="skill-groups">
         <div class="skill-card reveal">
@@ -168,9 +317,9 @@
     </div>
   </section>
 
-  <section id="education" class="section alt">
+  <section id="education" class="section">
     <div class="wrap narrow">
-      <p class="kicker reveal">04 / Education</p>
+      <p class="kicker reveal">05 / Education</p>
       <h2 class="reveal">Where I studied</h2>
       <ol class="timeline">
         <li class="reveal">
@@ -186,7 +335,7 @@
 
   <section id="contact" class="section contact">
     <div class="wrap narrow center">
-      <p class="kicker reveal">05 / Contact</p>
+      <p class="kicker reveal">06 / Contact</p>
       <h2 class="reveal">Let&rsquo;s connect</h2>
       <p class="reveal">The best way to reach me is on LinkedIn. My code lives on GitHub.</p>
       <div class="actions reveal center-actions">

@@ -95,6 +95,34 @@
     sections.forEach(function (s) { if (s) so.observe(s); });
   }
 
+  /* Project filters */
+  var filterBar = document.getElementById('filters');
+  if (filterBar) {
+    var buttons = filterBar.querySelectorAll('.filter');
+    var cards = document.querySelectorAll('#project-grid .project');
+    filterBar.addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter');
+      if (!btn) return;
+      var f = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      cards.forEach(function (c) {
+        var show = f === 'all' || c.getAttribute('data-cat') === f;
+        c.hidden = !show;
+        c.classList.remove('pop');
+        if (show && !reduceMotion) {
+          void c.offsetWidth;
+          c.classList.add('pop');
+        }
+        /* Cards that were never scrolled into view must not stay invisible. */
+        if (show) c.classList.add('in');
+      });
+    });
+  }
+
   /* Count-up stats */
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {
