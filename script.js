@@ -139,6 +139,28 @@
     });
   }
 
+  /* Pointer spotlight on cards and hero (fine pointers only) */
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var spotEls = document.querySelectorAll('.card, .project, .skill-card');
+    spotEls.forEach(function (el) { el.classList.add('spot'); });
+    document.addEventListener('pointermove', function (e) {
+      var t = e.target.closest ? e.target.closest('.spot') : null;
+      if (t) {
+        var r = t.getBoundingClientRect();
+        t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }
+    }, { passive: true });
+    var hero = document.querySelector('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--hx', (e.clientX - r.left) + 'px');
+        hero.style.setProperty('--hy', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    }
+  }
+
   /* Count-up stats */
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {
