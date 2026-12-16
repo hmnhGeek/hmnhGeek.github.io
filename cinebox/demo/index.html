@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineBox demo: your own movies, as a private streaming app</title>
+<meta name="description" content="A 5-minute demo of CineBox, a private streaming app for your own movie library. Built with React 19, Spring Boot 4, Java 21, SQLite and FFmpeg.">
+<link rel="canonical" href="https://hmnhgeek.github.io/cinebox/demo/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="CineBox: 5-minute demo">
+<meta property="og:description" content="Your own movie folders, as a private streaming app. Built end to end with React, Spring Boot and FFmpeg.">
+<meta property="og:url" content="https://hmnhgeek.github.io/cinebox/demo/">
+<meta property="og:image" content="https://hmnhgeek.github.io/cinebox/demo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Himanshu Sharma">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0b;color:#f0eee8;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 420px at 50% -80px,rgba(196,166,106,.13),transparent 70%)}
+main{position:relative;max-width:1080px;margin:0 auto;padding:76px 20px 64px;text-align:center}
+.logo{display:block;width:clamp(190px,26vw,270px);height:auto;margin:0 auto 22px}
+.portfolio{position:absolute;z-index:1;top:18px;right:20px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 18px;border-radius:999px;border:1px solid #35332e;background:#1c1b19;color:#f0eee8;text-decoration:none;font-size:14px;transition:border-color .25s,background .25s}
+.portfolio:hover{border-color:#c4a66a;background:#23221f}
+.portfolio:focus-visible{outline:2px solid #c4a66a;outline-offset:2px}
+.eyebrow{color:#c4a66a;font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.2;margin:14px 0 12px}
+h1 em{font-style:normal;color:#dec58e}
+.lead{color:#a5a197;font-size:clamp(16px,2vw,19px);max-width:640px;margin:0 auto}
+video{display:block;width:100%;aspect-ratio:16/9;margin:38px 0 20px;background:#141413;border:1px solid #302e29;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.chapters,.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chapters button,.links a{font:inherit;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid #35332e;background:#1c1b19;color:#f0eee8;text-decoration:none;font-size:14px;transition:border-color .25s,background .25s}
+.chapters button:hover,.links a:hover{border-color:#c4a66a;background:#23221f}
+.chapters button:focus-visible,.links a:focus-visible{outline:2px solid #c4a66a;outline-offset:2px}
+.chapters small{color:#c4a66a}
+.links{margin-top:44px}
+.links a.primary{background:#d3b98b;border-color:#d3b98b;color:#17140e;font-weight:600}
+.links a.primary:hover{background:#e2cca4}
+.stack{color:#a5a197;font-size:14px;margin-top:28px}
+footer{color:#8d887d;font-size:12px;margin-top:52px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="portfolio" href="../../">Portfolio <span aria-hidden="true">&#8599;</span></a>
+<main>
+  <img class="logo" src="logo.png" width="640" height="122" alt="CineBox">
+  <div class="eyebrow">5-minute demo</div>
+  <h1>Your movies, as your own<br><em>private streaming app</em></h1>
+  <p class="lead">Point CineBox at a folder of films and get posters, cast, hover previews, resume playback, statistics and an AI film companion. It runs on your own computer.</p>
+  <video id="v" controls playsinline preload="metadata" poster="poster.jpg">
+    <source src="cinebox-demo.mp4" type="video/mp4">
+    <a href="cinebox-demo.mp4">Download the demo video</a>
+  </video>
+  <nav class="chapters" aria-label="Video chapters">
+    <button data-t="15"><small>0:15</small>Install</button>
+    <button data-t="27"><small>0:27</small>Add a library</button>
+    <button data-t="56"><small>0:56</small>Browse</button>
+    <button data-t="82"><small>1:22</small>Movie page</button>
+    <button data-t="106"><small>1:46</small>Playback</button>
+    <button data-t="129"><small>2:09</small>Search</button>
+    <button data-t="152"><small>2:32</small>Actors</button>
+    <button data-t="177"><small>2:57</small>Metadata</button>
+    <button data-t="194"><small>3:14</small>Statistics</button>
+    <button data-t="226"><small>3:46</small>Knox, the AI companion</button>
+    <button data-t="261"><small>4:21</small>Settings</button>
+  </nav>
+  <div class="links">
+    <a class="primary" href="https://github.com/hmnhGeek/cinebox-installer/releases/latest">Download for Windows</a>
+    <a href="../">Read the design book</a>
+    <a href="https://github.com/hmnhGeek/cinebox">Frontend code</a>
+    <a href="https://github.com/hmnhGeek/cinebox-server">Backend code</a>
+  </div>
+  <p class="stack">React 19 &middot; Spring Boot 4 &middot; Java 21 &middot; SQLite + SQLCipher &middot; FFmpeg</p>
+  <footer>&copy; 2026 Himanshu Sharma. Films shown are public domain, or &copy; Blender Foundation (Sintel, Tears of Steel, Big Buck Bunny, Elephants Dream), used under Creative Commons Attribution.</footer>
+</main>
+<script>
+  const v = document.getElementById('v');
+  document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
+    v.currentTime = +b.dataset.t;
+    v.play();
+    v.scrollIntoView({block: 'center'});
+  }));
+</script>
+</body>
+</html>
