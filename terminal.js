@@ -73,7 +73,7 @@
       });
     }],
     projects: ['things built', function () {
-      all('#projects article.project').forEach(function (card) {
+      all('#project-grid article.project').forEach(function (card) {
         var a = card.querySelector('.project-links a');
         print(text(card.querySelector('h3')) + ': ' + text(card.querySelector('.project-sub')), 'head');
         if (a) link(a.href, a.href);

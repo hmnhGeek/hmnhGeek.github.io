@@ -44,7 +44,7 @@
   });
 </script>
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=demos9">
 
 <script type="application/ld+json">
 {
@@ -266,11 +266,11 @@
       <h2 class="reveal">Personal work</h2>
       <p class="section-intro reveal">Things I built on my own time to learn, experiment and solve problems I care about.</p>
 
-      <article class="project featured reveal" data-cat="fullstack">
+      <article class="project featured reveal" data-cat="fullstack" data-demo>
         <div class="project-body">
           <span class="tag">Featured</span>
           <h3>CineBox</h3>
-          <p class="project-sub">A self-hosted movie library with a cinematic interface</p>
+          <p class="project-sub">A self-hosted media server with a cinematic interface</p>
           <p>A Spring Boot service scans your media folders in place, keeps the catalogue in an AES-256 encrypted database, and streams video to a React web app. It reads codecs and resolution with ffprobe, generates previews with ffmpeg, remembers playback positions, and offers search by title, genre, studio, actor and director. An optional chat assistant handles natural-language search and recommendations.</p>
           <ul class="chips"><li><svg class="ico" style="--c:#E76F00" aria-hidden="true" focusable="false"><use href="#i-java"/></svg>Java 21</li><li><svg class="ico" style="--c:#6DB33F" aria-hidden="true" focusable="false"><use href="#i-springboot"/></svg>Spring Boot</li><li><svg class="ico" style="--c:#61DAFB" aria-hidden="true" focusable="false"><use href="#i-react"/></svg>React</li><li><svg class="ico" style="--c:#9135FF" aria-hidden="true" focusable="false"><use href="#i-vite"/></svg>Vite</li><li><svg class="ico ico-mono" style="--c:#003B57" aria-hidden="true" focusable="false"><use href="#i-sqlite"/></svg>SQLCipher</li><li><svg class="ico" style="--c:#007808" aria-hidden="true" focusable="false"><use href="#i-ffmpeg"/></svg>ffmpeg</li><li><svg class="ico" style="--c:#64748b" aria-hidden="true" focusable="false"><use href="#i-powershell"/></svg>PowerShell</li></ul>
           <div class="project-links">
@@ -289,6 +289,7 @@
         <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
         <button type="button" class="filter" data-filter="signal" aria-pressed="false">Signals &amp; security</button>
         <button type="button" class="filter" data-filter="practice" aria-pressed="false">Practice</button>
+        <button type="button" class="filter filter-demo" data-filter="demo" aria-pressed="false"><span class="demo-dot" aria-hidden="true"></span>Demos <span class="demo-count" id="demo-count"></span></button>
       </div>
 
       <div class="project-grid" id="project-grid">
@@ -303,7 +304,7 @@
           </div>
         </article>
 
-        <article class="project reveal" data-cat="fullstack">
+        <article class="project reveal" data-cat="fullstack" data-demo>
           <h3>Nvizer</h3>
           <p class="project-sub">Profile-based news aggregator</p>
           <p>A news web application that personalises what you read around your profile. A React front end talks to a Python API deployed on Vercel.</p>
@@ -311,6 +312,7 @@
           <div class="project-links">
             <a href="https://github.com/hmnhGeek/Nvizer" target="_blank" rel="noopener noreferrer"><svg class="ico ico-mono" style="--c:#181717" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>Front end<span class="sr"> code</span></a>
             <a href="https://github.com/hmnhGeek/Nvizer-APIs" target="_blank" rel="noopener noreferrer"><svg class="ico ico-mono" style="--c:#181717" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>API<span class="sr"> code</span></a>
+            <a href="https://nvizer.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="ico ico-mono" style="--c:#181717" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Demo<span class="sr"> (opens in a new tab)</span></a>
           </div>
         </article>
 
@@ -658,8 +660,8 @@
   </div>
 </footer>
 
-<script src="script.js" defer></script>
+<script src="script.js?v=demos9" defer></script>
 <script src="ask.js" defer></script>
-<script src="terminal.js" defer></script>
+<script src="terminal.js?v=demos8" defer></script>
 </body>
 </html>

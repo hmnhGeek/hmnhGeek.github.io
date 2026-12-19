@@ -111,7 +111,16 @@
   var filterBar = document.getElementById('filters');
   if (filterBar) {
     var buttons = filterBar.querySelectorAll('.filter');
+    /* The featured project also gets a regular card in the grid, so filters include it. */
+    var featured = document.querySelector('#projects .project.featured');
+    if (featured) {
+      var copy = featured.cloneNode(true);
+      copy.classList.remove('featured', 'reveal');
+      var grid = document.getElementById('project-grid');
+      grid.insertBefore(copy, grid.firstChild);
+    }
     var cards = document.querySelectorAll('#project-grid .project');
+    document.getElementById('demo-count').textContent = document.querySelectorAll('#project-grid [data-demo]').length;
     filterBar.addEventListener('click', function (e) {
       var btn = e.target.closest('.filter');
       if (!btn) return;
@@ -122,7 +131,7 @@
         b.setAttribute('aria-pressed', String(on));
       });
       cards.forEach(function (c) {
-        var show = f === 'all' || c.getAttribute('data-cat') === f;
+        var show = f === 'all' || (f === 'demo' ? c.hasAttribute('data-demo') : c.getAttribute('data-cat') === f);
         c.hidden = !show;
         c.classList.remove('pop');
         if (show && !reduceMotion) {
