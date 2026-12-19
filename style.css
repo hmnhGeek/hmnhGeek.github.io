@@ -689,3 +689,52 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .section .cert .cert-id { font-size: .8rem; overflow-wrap: anywhere; }
 @media (max-width: 40rem) { .cert { grid-template-columns: 1fr; } .cert-body { padding: 1.4rem 1.25rem; } }
 @media (prefers-reduced-motion: reduce) { .cert-badge, .cert-badge-face::after { animation: none; } .cert-fill { transition: none; } }
+
+/* ---- Ask about me ---- */
+.ask { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; }
+.ask button { font: inherit; cursor: pointer; }
+.ask-toggle { padding: .7rem 1.1rem; border: 0; border-radius: 999px; background: var(--grad); color: #060b17; font-weight: 700 !important; box-shadow: 0 12px 30px -8px rgba(99, 102, 241, .6); }
+.ask-panel { display: flex; flex-direction: column; gap: .7rem; width: min(22rem, calc(100vw - 2rem)); max-height: min(32rem, calc(100vh - 9rem)); padding: 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 24px 60px -16px rgba(2, 6, 23, .5); }
+.ask-panel[hidden] { display: none; opacity: 0; transform: translateY(14px) scale(.96); }
+.ask-head { display: flex; align-items: center; justify-content: space-between; }
+.ask-close { background: none; border: 0; color: inherit; font-size: 1.5rem !important; line-height: 1; }
+.ask-log { flex: 1; min-height: 3rem; overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; padding-right: .4rem; }
+/* Chrome, Edge and Safari: a slim bar with no arrows. Others: the standard thin bar. */
+.ask-log::-webkit-scrollbar { width: 5px; }
+.ask-log::-webkit-scrollbar-track { background: transparent; }
+.ask-log::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, .4); border-radius: 999px; }
+.ask-log::-webkit-scrollbar-button { display: none; }
+@supports not selector(::-webkit-scrollbar) { .ask-log { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, .4) transparent; } }
+.ask-msg { flex-shrink: 0; }
+.ask-msg { margin: 0; padding: .5rem .75rem; border-radius: 12px; font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ask-you { align-self: flex-end; background: var(--bg-alt); }
+.ask-bot { align-self: flex-start; border: 1px solid var(--border); }
+.ask-suggest { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ask-suggest button { padding: .3rem .65rem; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text); font-size: .78rem !important; }
+.ask-form { display: flex; gap: .4rem; }
+.ask-form input { flex: 1; min-width: 0; padding: .55rem .75rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; }
+.ask-form button { padding: .55rem .9rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-alt); color: var(--text); }
+/* keep the footer link clear of the chat button */
+.site-footer { padding-bottom: 5.5rem; }
+@media print { .ask { display: none; } }
+
+/* Chat motion */
+.ask-panel { transform-origin: bottom right; transition: opacity .22s ease, transform .28s cubic-bezier(.2, .9, .3, 1.2), display .28s allow-discrete; }
+@starting-style { .ask-panel:not([hidden]) { opacity: 0; transform: translateY(14px) scale(.96); } }
+.ask-toggle, .ask-suggest button, .ask-form button, .ask-close { transition: transform .2s ease, background-color .2s ease, border-color .2s ease; }
+.ask-toggle:hover, .ask-suggest button:hover, .ask-form button:hover { transform: translateY(-2px); }
+.ask-suggest button:hover { border-color: rgba(56, 189, 248, .6); }
+.ask-toggle:active, .ask-suggest button:active, .ask-form button:active, .ask-close:active { transform: scale(.95); }
+.ask-log { scroll-behavior: smooth; }
+.ask-msg { animation: ask-in .28s ease both; }
+@keyframes ask-in { from { opacity: 0; transform: translateY(8px); } }
+.ask-typing { display: flex; gap: .3rem; padding: .85rem .8rem; }
+.ask-typing i { width: .42rem; height: .42rem; border-radius: 50%; background: var(--muted); animation: ask-dot 1s ease-in-out infinite; }
+.ask-typing i:nth-child(2) { animation-delay: .15s; }
+.ask-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ask-dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ask-panel, .ask-toggle, .ask-suggest button, .ask-form button, .ask-close { transition: none; }
+  .ask-msg, .ask-typing i { animation: none; }
+  .ask-log { scroll-behavior: auto; }
+}

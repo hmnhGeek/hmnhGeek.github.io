@@ -1,0 +1,6 @@
+{
+  "name": "ask-about-me",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
