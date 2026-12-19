@@ -1,0 +1,17 @@
+name = "ask-about-me"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Workers AI: no API key. On the Workers Free plan, calls fail once the daily
+# free allocation is used up; they are not billed.
+[ai]
+binding = "AI"
+
+# Per-visitor limit: 5 questions a minute (approximate, per Cloudflare location).
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
