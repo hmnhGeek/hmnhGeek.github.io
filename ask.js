@@ -73,17 +73,15 @@
     };
   }
 
-  function answer(question) {
-    if (send.disabled) return;
-    say(question, 'you');
-    var done = typing();
+  // Finds the answer to a question. Also used by the terminal.
+  function resolve(question) {
     var exact = answers.filter(function (i) { return i.q === question; })[0];
-    if (exact) return done(exact.a);
-    if (!ENDPOINT) return done(match(question));
+    if (exact) return Promise.resolve(exact.a);
+    if (!ENDPOINT) return Promise.resolve(match(question));
 
     var abort = new AbortController();
     var timer = setTimeout(function () { abort.abort(); }, 15000);
-    fetch(ENDPOINT, {
+    return fetch(ENDPOINT, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question: question }), signal: abort.signal
     }).then(function (res) {
@@ -92,12 +90,21 @@
       return res.json();
     }).then(function (data) {
       // Only text from answers.json is ever shown.
-      done(data ? textFor(data.id) : 'That\u2019s a lot of questions. Please wait a minute and try again.');
+      return data ? textFor(data.id) : 'That\u2019s a lot of questions. Please wait a minute and try again.';
     }).catch(function () {
-      done(match(question));
-    }).then(function () {
+      return match(question);
+    }).then(function (text) {
       clearTimeout(timer);
+      return text;
     });
+  }
+  window.askAbout = resolve;
+
+  function answer(question) {
+    if (send.disabled) return;
+    say(question, 'you');
+    var done = typing();
+    resolve(question).then(done);
   }
 
   fetch('answers.json').then(function (res) { return res.json(); }).then(function (data) {
