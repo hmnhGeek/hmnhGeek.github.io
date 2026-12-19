@@ -18,5 +18,14 @@
   {"id": "writing", "q": "Does Himanshu write articles?", "a": "Yes, on Medium, about Java, Python and applied AI. See the Writing section.", "k": ["write", "writes", "writing", "articles", "blog", "medium"]},
   {"id": "location", "q": "Where is Himanshu based?", "a": "Himanshu is based in Noida, India.", "k": ["where", "based", "location", "city", "country", "live"]},
   {"id": "resume", "q": "Can I see Himanshu's resume?", "a": "Yes, use the Résumé button at the top of the page or in the Contact section.", "k": ["resume", "cv", "download"]},
-  {"id": "contact", "q": "How can I contact Himanshu?", "a": "Use the Contact section at the bottom of this page for LinkedIn or email.", "k": ["contact", "email", "hire", "reach", "linkedin"]}
+  {"id": "contact", "q": "How can I contact Himanshu?", "a": "Use the Contact section at the bottom of this page for LinkedIn or email.", "k": ["contact", "email", "hire", "reach", "linkedin"]},
+  {"id": "salary", "q": "What are Himanshu's salary expectations?", "a": "Please discuss salary with Himanshu directly, using the Contact section.", "k": ["salary", "ctc", "compensation", "pay", "package", "expectation", "expectations"]},
+  {"id": "enjoy", "q": "What work does Himanshu enjoy most?", "a": "System design, building APIs, AI applications and solving hard bugs.", "k": ["enjoy", "enjoys", "passionate"]},
+  {"id": "strength", "q": "What are Himanshu's strengths?", "a": "Problem solving, ownership and learning fast.", "k": ["strength", "strengths", "strong"]},
+  {"id": "proudest", "q": "Which achievement is Himanshu proudest of?", "a": "Being on a winning team at Smart India Hackathon 2019.", "k": ["proudest", "proud", "accomplishment"]},
+  {"id": "mentoring", "q": "Has Himanshu mentored others?", "a": "Yes, Himanshu has mentored developers.", "k": ["mentor", "mentored", "mentoring", "lead", "leadership", "junior"]},
+  {"id": "aiuse", "q": "How does Himanshu use AI in daily work?", "a": "For writing code, code review, writing tests, and design and documentation.", "k": ["daily", "everyday", "workflow"]},
+  {"id": "learning", "q": "What is Himanshu learning at the moment?", "a": "Agentic AI and system design.", "k": ["learning", "learn", "currently", "exploring", "studying"]},
+  {"id": "quality", "q": "How does Himanshu keep code quality high?", "a": "With automated tests, code reviews and clean, simple design.", "k": ["quality", "testing", "tests", "review", "reviews", "clean"]},
+  {"id": "hobbies", "q": "What does Himanshu enjoy outside work?", "a": "Writing and building side projects.", "k": ["hobby", "hobbies", "outside", "free", "interests", "spare"]}
 ]
