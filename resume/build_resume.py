@@ -180,7 +180,7 @@ bullets([
 
 heading("Projects")
 role("CineBox", "Java 21, Spring Boot, React", link="https://github.com/hmnhGeek/cinebox")
-bullets(["Self-hosted movie library that streams video to a React app, with an AES-256 encrypted catalogue and search by title, genre and cast."])
+bullets(["Self-hosted media server that streams video to a React app, with an AES-256 encrypted catalogue and search by title, genre and cast."])
 role("Data Structures and Algorithms", "Python, Java",
      link="https://github.com/hmnhGeek/Data-Structures-Algorithms")
 bullets(["Ongoing problem-solving practice with over 6,000 commits since July 2024."])

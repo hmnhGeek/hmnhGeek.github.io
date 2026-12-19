@@ -569,9 +569,24 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .skill-card h3 { letter-spacing: .16em; }
 
 /* ---- Filters ---- */
-.filters { padding: .3rem; border: 1px solid var(--ring); border-radius: 999px; width: max-content; max-width: 100%; background: var(--surface); box-shadow: var(--card-shadow); }
+.filters { padding: .3rem; border: 1px solid var(--ring); border-radius: 1.5rem; width: max-content; max-width: 100%; background: var(--surface); box-shadow: var(--card-shadow); }
 .filter { border: 0; border-radius: 999px; padding: .5rem 1.15rem; }
 .filter.active { background: var(--grad); color: #060b17; box-shadow: 0 6px 18px -6px rgba(99, 102, 241, .6); }
+
+/* ---- Demo view ---- */
+.filter-demo { display: inline-flex; align-items: center; gap: .45rem; }
+.demo-dot { width: .55rem; height: .55rem; border-radius: 50%; background: #10b981; animation: demo-pulse 1.8s ease-out infinite; }
+.filter-demo.active .demo-dot { background: #060b17; animation: none; }
+.demo-count { min-width: 1.35rem; padding: 0 .35rem; border: 1px solid currentColor; border-radius: 999px; font-size: .75rem; }
+@keyframes demo-pulse { from { box-shadow: 0 0 0 0 rgba(16, 185, 129, .6); } to { box-shadow: 0 0 0 .45rem rgba(16, 185, 129, 0); } }
+@media (prefers-reduced-motion: reduce) { .demo-dot { animation: none; } }
+
+/* The grid copy of the featured card has a body wrapper and a long description: size it like its neighbours. */
+#project-grid .project-body { display: flex; flex-direction: column; flex: 1; }
+#project-grid .project-body > p:not(.project-sub) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+/* Two wide project cards a row, so they stay short. */
+@media (min-width: 48rem) { #project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---- Writing ---- */
 .post { border-radius: 20px; }
