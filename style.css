@@ -125,7 +125,7 @@ a { color: var(--accent); }
   :root:not([data-theme="light"]) .i-moon { display: none; }
 }
 
-.menu-btn { display: none; flex-direction: column; gap: 4px; }
+.menu-btn { display: none; flex-direction: column; justify-content: center; gap: 4px; }
 .menu-btn span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .2s; }
 .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
