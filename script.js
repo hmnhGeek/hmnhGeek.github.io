@@ -59,6 +59,18 @@
   }, { passive: true });
   onScroll();
 
+  /* Certification status and validity bar, from the dates on the card */
+  document.querySelectorAll('.cert').forEach(function (card) {
+    var from = Date.parse(card.getAttribute('data-issued'));
+    var to = Date.parse(card.getAttribute('data-expires'));
+    var done = Math.min(Math.max((Date.now() - from) / (to - from), 0), 1);
+    var status = card.querySelector('.cert-status');
+    card.style.setProperty('--elapsed', (done * 100).toFixed(1) + '%');
+    status.textContent = Date.now() < to ? 'Active' : 'Expired';
+    status.classList.toggle('expired', Date.now() >= to);
+    status.hidden = false;
+  });
+
   /* Reveal on scroll */
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {
