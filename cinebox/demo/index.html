@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CineBox demo: a self-hosted media server</title>
-<meta name="description" content="A 5-minute demo of CineBox, a self-hosted media server for your own movies. Built with React 19, Spring Boot 4, Java 21, SQLite and FFmpeg.">
+<meta name="description" content="A 9-minute demo of CineBox 2.0, a self-hosted media server for your own films and photos, with user accounts. Built with React 19, Spring Boot 4, Java 21, SQLite and FFmpeg.">
 <link rel="canonical" href="https://hmnhgeek.github.io/cinebox/demo/">
 <meta property="og:type" content="video.other">
-<meta property="og:title" content="CineBox: 5-minute demo">
-<meta property="og:description" content="Your own movie folders, on your own media server. Built end to end with React, Spring Boot and FFmpeg.">
+<meta property="og:title" content="CineBox 2.0: 9-minute demo">
+<meta property="og:description" content="Your own films and photos, on your own media server, with an account for everyone at home. Built end to end with React, Spring Boot and FFmpeg.">
 <meta property="og:url" content="https://hmnhgeek.github.io/cinebox/demo/">
 <meta property="og:image" content="https://hmnhgeek.github.io/cinebox/demo/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -47,25 +47,28 @@ footer{color:#8d887d;font-size:12px;margin-top:52px}
 <a class="portfolio" href="../../">Portfolio <span aria-hidden="true">&#8599;</span></a>
 <main>
   <img class="logo" src="logo.png" width="640" height="122" alt="CineBox">
-  <div class="eyebrow">5-minute demo</div>
-  <h1>Your movies, on your own<br><em>media server</em></h1>
-  <p class="lead">Point CineBox at a folder of films and get posters, cast, hover previews, resume playback, statistics and an AI film companion. It runs on your own computer.</p>
+  <div class="eyebrow">Version 2.0 &middot; 9-minute demo</div>
+  <h1>Your films and photos, on your own<br><em>media server</em></h1>
+  <p class="lead">Point CineBox at your folders and get posters, cast, hover previews, photo albums, statistics and an optional AI film companion. Everyone signs in: administrators manage, members watch what they are given. It runs on your own computer.</p>
   <video id="v" controls playsinline preload="metadata" poster="poster.jpg">
     <source src="cinebox-demo.mp4" type="video/mp4">
     <a href="cinebox-demo.mp4">Download the demo video</a>
   </video>
   <nav class="chapters" aria-label="Video chapters">
-    <button data-t="15"><small>0:15</small>Install</button>
-    <button data-t="27"><small>0:27</small>Add a library</button>
-    <button data-t="56"><small>0:56</small>Browse</button>
-    <button data-t="82"><small>1:22</small>Movie page</button>
-    <button data-t="106"><small>1:46</small>Playback</button>
-    <button data-t="129"><small>2:09</small>Search</button>
-    <button data-t="152"><small>2:32</small>Actors</button>
-    <button data-t="177"><small>2:57</small>Metadata</button>
-    <button data-t="194"><small>3:14</small>Statistics</button>
-    <button data-t="226"><small>3:46</small>Knox, the AI companion</button>
-    <button data-t="261"><small>4:21</small>Settings</button>
+    <button data-t="5"><small>0:05</small>First-run setup</button>
+    <button data-t="27"><small>0:27</small>Add your library</button>
+    <button data-t="89"><small>1:29</small>Home and films</button>
+    <button data-t="142"><small>2:22</small>Player</button>
+    <button data-t="167"><small>2:47</small>Search and actors</button>
+    <button data-t="231"><small>3:51</small>Metadata</button>
+    <button data-t="259"><small>4:19</small>Photos</button>
+    <button data-t="312"><small>5:12</small>Dashboard</button>
+    <button data-t="329"><small>5:29</small>Settings</button>
+    <button data-t="350"><small>5:50</small>Knox assistant</button>
+    <button data-t="389"><small>6:29</small>Users and roles</button>
+    <button data-t="447"><small>7:27</small>Member view</button>
+    <button data-t="486"><small>8:06</small>Password recovery</button>
+    <button data-t="502"><small>8:22</small>Phone and tablet</button>
   </nav>
   <div class="links">
     <a class="primary" href="https://github.com/hmnhGeek/cinebox-installer/releases/latest">Download for Windows</a>
@@ -74,7 +77,7 @@ footer{color:#8d887d;font-size:12px;margin-top:52px}
     <a href="https://github.com/hmnhGeek/cinebox-server">Backend code</a>
   </div>
   <p class="stack">React 19 &middot; Spring Boot 4 &middot; Java 21 &middot; SQLite + SQLCipher &middot; FFmpeg</p>
-  <footer>&copy; 2026 Himanshu Sharma. Films shown are public domain, or &copy; Blender Foundation (Sintel, Tears of Steel, Big Buck Bunny, Elephants Dream), used under Creative Commons Attribution.</footer>
+  <footer>&copy; 2026 Himanshu Sharma. All films, people, studios, photos, artwork and music in the video are invented and generated for this demo.</footer>
 </main>
 <script>
   const v = document.getElementById('v');
